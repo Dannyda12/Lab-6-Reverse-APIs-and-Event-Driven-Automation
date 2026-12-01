@@ -376,3 +376,6 @@ Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
 
 Authentication failed.
 TESTING_COMPLETE - joke and card endpoints tested; device tests pending DevNet
+
+LAB6_END - Work session ended; joke and card tests passed; Cisco device tests, RESTCONF, NETCONF, EEM, and running-config backup remain pending.
+
