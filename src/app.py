@@ -46,7 +46,7 @@ def startup() -> None:
     log("SERVER_STARTED")
 
 
-def require_token(x_webhook_token: str | None = Header(default=None)):
+def require_token(x_webhook_token: str | None = Header(default=None, alias="X-Webhook-Token")):
     if not WEBHOOK_TOKEN or not x_webhook_token or not secrets.compare_digest(
         x_webhook_token, WEBHOOK_TOKEN
     ):
