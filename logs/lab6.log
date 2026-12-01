@@ -1,0 +1,378 @@
+LAB6_START
+[STEP 2] Dev Container Started
+PKG_OK: fastapi
+PKG_OK: requests
+PKG_OK: netmiko
+PKG_OK: ncclient
+[STEP 2] Dev Container Started
+PKG_OK: fastapi
+PKG_OK: requests
+PKG_OK: netmiko
+PKG_OK: ncclient
+2026-11-30 19:03:49,284 - INFO - SERVER_STARTED 
+2026-11-30 19:04:32,731 - INFO - SECURITY_VALIDATION=FAIL 
+2026-11-30 19:05:57,808 - INFO - SECURITY_VALIDATION=FAIL 
+2026-11-30 19:13:01,818 - INFO - SECURITY_VALIDATION=PASS 
+2026-11-30 19:13:01,827 - INFO - WEBHOOK_RECEIVED=/joke 
+2026-11-30 19:13:01,829 - INFO - JOKE_API_CALLED 
+2026-11-30 19:13:02,144 - INFO - RAW_SAVED=joke.json 
+2026-11-30 19:13:38,989 - INFO - SECURITY_VALIDATION=PASS 
+2026-11-30 19:13:38,993 - INFO - WEBHOOK_RECEIVED=/joke 
+2026-11-30 19:13:38,995 - INFO - JOKE_API_CALLED 
+2026-11-30 19:13:39,171 - INFO - RAW_SAVED=joke.json 
+2026-11-30 19:20:26,031 - INFO - SECURITY_VALIDATION=PASS 
+2026-11-30 19:20:26,054 - INFO - WEBHOOK_RECEIVED=/card/draw 
+2026-11-30 19:20:26,055 - INFO - CARD_API_CALLED 
+2026-11-30 19:20:26,665 - INFO - RAW_SAVED=card.json 
+2026-11-30 23:35:29,642 - INFO - SECURITY_VALIDATION=FAIL 
+2026-11-30 23:40:45,904 - INFO - SECURITY_VALIDATION=PASS 
+2026-11-30 23:55:21,356 - INFO - SERVER_STARTED 
+2026-11-30 23:59:30,962 - INFO - SERVER_STARTED 
+2026-12-01 00:01:14,160 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 00:01:14,163 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 00:01:14,165 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 00:01:14,372 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 00:01:17,096 - INFO - Authentication (password) failed.
+2026-12-01 00:01:17,098 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-01 00:14:24,381 - INFO - SERVER_STARTED 
+2026-12-01 00:15:54,965 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 00:15:55,025 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 00:15:55,027 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 00:15:55,240 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 00:15:57,956 - INFO - Authentication (password) failed.
+2026-12-01 00:15:57,960 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-01 00:29:31,244 - INFO - SERVER_STARTED 
+2026-12-01 00:32:23,635 - INFO - SERVER_STARTED 
+2026-12-01 00:36:09,597 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 00:36:09,609 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 00:36:09,611 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 00:36:09,827 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 00:36:12,749 - INFO - Authentication (password) failed.
+2026-12-01 00:36:12,753 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-01 00:54:34,807 - INFO - SERVER_STARTED 
+2026-12-01 00:56:46,761 - INFO - SECURITY_VALIDATION=FAIL 
+2026-12-01 00:58:56,765 - INFO - SERVER_STARTED 
+2026-12-01 01:00:37,196 - INFO - SERVER_STARTED 
+2026-12-01 01:13:15,062 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 01:13:15,070 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 01:13:15,071 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 01:13:15,278 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 01:13:18,179 - INFO - Authentication (password) failed.
+2026-12-01 01:13:18,185 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-01 01:28:52,631 - INFO - SERVER_STARTED 
+2026-12-01 01:29:23,384 - INFO - SERVER_STARTED 
+2026-12-01 01:31:30,929 - INFO - SERVER_STARTED 
+2026-12-01 01:32:16,044 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 01:32:16,053 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 01:32:16,054 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 01:32:16,250 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 01:32:19,167 - INFO - Authentication (password) failed.
+2026-12-01 01:32:19,179 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-01 01:35:22,657 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 01:35:22,675 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 01:35:22,677 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 01:35:22,878 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 01:35:25,767 - INFO - Authentication (password) failed.
+2026-12-01 01:35:25,771 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+2026-12-01 01:37:26,297 - INFO - SERVER_STARTED 
+2026-12-01 01:38:32,476 - INFO - SECURITY_VALIDATION=PASS 
+2026-12-01 01:38:32,478 - INFO - WEBHOOK_RECEIVED=/device/command 
+2026-12-01 01:38:32,479 - INFO - NETWORK_DEVICE_CALLED 
+2026-12-01 01:38:32,731 - INFO - Connected (version 2.0, client Cisco-1.25)
+2026-12-01 01:38:35,585 - INFO - Authentication (password) failed.
+2026-12-01 01:38:35,587 - ERROR - NETMIKO_CONNECTION_FAILED
+Traceback (most recent call last):
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1104, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 779, in _auth
+    raise saved_exception
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/paramiko/auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspaces/Lab-6-Reverse-APIs-and-Event-Driven-Automation/src/app.py", line 147, in device_command
+    with ConnectHandler(**device) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 388, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 462, in __init__
+    self._open()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 467, in _open
+    self.establish_connection()
+  File "/home/vscode/.local/lib/python3.11/site-packages/netmiko/base_connection.py", line 1141, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios devnetsandboxiosxec8k.cisco.com:22
+
+
+Authentication failed.
+TESTING_COMPLETE - joke and card endpoints tested; device tests pending DevNet

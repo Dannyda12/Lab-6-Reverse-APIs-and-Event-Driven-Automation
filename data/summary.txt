@@ -1,0 +1,32 @@
+LAB 6 - Reverse APIs & Event-Driven Automation
+===============================================
+
+1. JOKE ENDPOINT
+POST /joke
+Implemented and tested. Joke response saved to joke.json and joke.txt.
+
+2. CARD DRAW ENDPOINT
+POST /card/draw
+Implemented and tested. Card response saved to card.json and card.txt.
+
+3. NETMIKO DEVICE COMMAND
+POST /device/command
+Implemented. Live device connection and command execution pending due to Cisco DevNet connectivity/authentication issues.
+
+4. RESTCONF
+POST /restconf/system
+Implemented. Live device request and response artifact pending Cisco DevNet availability.
+
+5. NETCONF
+POST /netconf/system
+Implemented. Live device request and response artifacts pending Cisco DevNet availability.
+
+6. EEM APPLET AND CONFIGURATION BACKUP
+EEM applet configuration and running-config backup are pending successful access to the Cisco sandbox. See data/eem_config.txt when available.
+
+SECURITY
+All five POST endpoints use shared webhook token validation.
+
+STATUS
+FastAPI application implemented. Joke and card endpoints tested successfully.
+Device-dependent testing, EEM configuration, and running-config backup remain pending Cisco DevNet availability.

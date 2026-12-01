@@ -26,3 +26,7 @@ slowapi==0.1.8
 
 # Optional: Enhanced logging and monitoring
 structlog==23.1.0
+ncclient
+xmltodict
+python-dotenv
+python-dotenv
