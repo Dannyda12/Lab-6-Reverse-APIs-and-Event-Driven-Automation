@@ -141,6 +141,7 @@ def device_command(payload: DeviceCommand, _: None = Depends(require_token)):
         "host": os.getenv("DEVICE_HOST"),
         "username": os.getenv("DEVICE_USERNAME"),
         "password": os.getenv("DEVICE_PASSWORD"),
+        "port": int(os.getenv("DEVICE_SSH_PORT", "22")),
     }
 
     try:
@@ -160,7 +161,9 @@ def restconf_system(payload: RestconfRequest, _: None = Depends(require_token)):
     log("WEBHOOK_RECEIVED=/restconf/system")
     log("RESTCONF_CALLED")
 
-    url = f"https://{payload.host}{payload.path}"
+    restconf_port = int(os.getenv("DEVICE_RESTCONF_PORT", "443"))
+    url = f"https://{payload.host}:{restconf_port}{payload.path}"
+
     try:
         response = requests.get(
             url,
@@ -187,7 +190,7 @@ def netconf_system(payload: NetconfRequest, _: None = Depends(require_token)):
     try:
         with manager.connect(
             host=payload.host,
-            port=payload.port,
+            port=int(os.getenv("DEVICE_NETCONF_PORT", "830")),
             username=payload.username,
             password=payload.password,
             hostkey_verify=False,
